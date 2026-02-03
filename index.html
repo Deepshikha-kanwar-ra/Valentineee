@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>For Murli ❤️</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            z-index: 2;
+            position: relative;
+        }
+
+        h1 { color: #e60073; }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            margin: 15px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        #yesBtn { background-color: #ff4081; color: white; }
+        #noBtn { background-color: #ccc; position: absolute; }
+
+        /* Floating hearts */
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            animation: float 4s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-100vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="box" id="questionBox">
+    <h1>Murli ❤️</h1>
+    <p>Will you marry me?<br>Will you be my Valentine?</p>
+
+    <button id="yesBtn" onclick="yesClicked()">Yes</button>
+    <button id="noBtn">No</button>
+</div>
+
+<script>
+function yesClicked() {
+    document.getElementById("questionBox").innerHTML =
+        "<h1>Yhhaa...!! 😍</h1><p>Murli I knew it..!! ❤️💍</p>";
+}
+
+// continuously dodging No button
+const noBtn = document.getElementById("noBtn");
+document.addEventListener("mousemove", moveNo);
+function moveNo(e) {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+// Floating hearts + emojis
+function createHeart() {
+    const heart = document.createElement("div");
+    const emojis = ["❤️","💖","😍","💌","💘"];
+    heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+    heart.className = "heart";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.animationDuration = 2 + Math.random() * 3 + "s";
+    heart.style.fontSize = 16 + Math.random() * 20 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
